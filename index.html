@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FABRYCZNA Barber Shop — Legionów 32, Łódź</title>
+<meta name="description" content="FABRYCZNA Barber Shop w Łodzi — offowy, industrialny barber. Strzyżenie, broda, gorący ręcznik. Zarezerwuj wizytę online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,500;0,700;0,900;1,600&family=Chivo:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0e0f10;
+  --ink-2:#17191b;
+  --concrete:#d9d6cf;
+  --concrete-2:#b9b6ad;
+  --acid:#d6f84c;
+  --rust:#d24a1e;
+  --steel:#3b4147;
+  --paper:#e9e6df;
+  --line:#2a2d30;
+  --grit:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Chivo',system-ui,sans-serif;
+  background:var(--ink);
+  color:var(--concrete);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Anton',sans-serif;font-weight:400;line-height:.95;letter-spacing:.01em;text-transform:uppercase}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+.acid{color:var(--acid)}
+.rust{color:var(--rust)}
+.stencil{font-family:'Archivo',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.18em}
+
+header{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  transition:background .3s,border-color .3s,padding .3s;
+  border-bottom:1px solid transparent;
+  padding:18px 0;
+}
+header.scrolled{
+  background:rgba(14,15,16,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+  padding:12px 0;
+}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-family:'Anton',sans-serif;font-size:1.3rem;letter-spacing:.04em;text-transform:uppercase}
+.brand .mark{
+  width:38px;height:38px;flex:none;
+  background:var(--acid);color:var(--ink);
+  display:grid;place-items:center;
+  font-family:'Anton',sans-serif;font-size:1.25rem;
+  transform:rotate(-4deg);
+  border:2px solid var(--ink);
+  box-shadow:3px 3px 0 var(--rust);
+}
+nav{display:flex;align-items:center;gap:28px}
+nav a{font-size:.82rem;text-transform:uppercase;letter-spacing:.14em;font-weight:500;color:var(--concrete-2);transition:color .2s}
+nav a:hover{color:var(--acid)}
+.nav-cta{
+  font-family:'Archivo',sans-serif;font-weight:700;
+  background:var(--acid);color:var(--ink);
+  padding:11px 20px;letter-spacing:.08em;
+  border:2px solid var(--ink);box-shadow:3px 3px 0 var(--rust);
+  transition:transform .15s,box-shadow .15s;
+}
+.nav-cta:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--rust);color:var(--ink)}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px}
+.burger span{width:26px;height:3px;background:var(--concrete);transition:.3s}
+nav.open .nav-cta{color:var(--ink)}
+
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:flex;align-items:center;
+  padding:140px 0 80px;
+  background:
+    linear-gradient(180deg,rgba(14,15,16,.82),rgba(14,15,16,.92)),
+    repeating-linear-gradient(0deg,transparent 0 46px,rgba(255,255,255,.02) 46px 47px),
+    repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.02) 46px 47px),
+    var(--ink-2);
+  overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background-image:var(--grit);
+  opacity:.5;mix-blend-mode:overlay;pointer-events:none;
+}
+.hero::after{
+  content:"";position:absolute;right:-6%;top:0;bottom:0;width:52%;
+  background:
+    linear-gradient(135deg,rgba(210,74,30,.16),transparent 60%),
+    repeating-linear-gradient(-45deg,rgba(59,65,71,.5) 0 3px,transparent 3px 22px);
+  pointer-events:none;
+  clip-path:polygon(22% 0,100% 0,100% 100%,0 100%);
+  opacity:.7;
+}
+.hero-in{position:relative;z-index:2;max-width:760px}
+.kicker{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Archivo',sans-serif;font-weight:700;
+  text-transform:uppercase;letter-spacing:.2em;font-size:.72rem;
+  color:var(--acid);margin-bottom:24px;
+  border:1px solid var(--line);padding:8px 14px;
+  background:rgba(0,0,0,.35);
+}
+.kicker b{width:8px;height:8px;background:var(--acid);display:inline-block}
+.hero h1{
+  font-size:clamp(3rem,11vw,7.6rem);
+  color:var(--paper);
+  text-shadow:6px 6px 0 rgba(210,74,30,.28);
+}
+.hero h1 .line2{color:var(--acid);text-shadow:6px 6px 0 rgba(0,0,0,.5);display:block}
+.hero p.lead{
+  font-size:clamp(1.02rem,2.4vw,1.28rem);
+  color:var(--concrete-2);max-width:56ch;margin:26px 0 8px;
+}
+.hero .sub{font-size:.9rem;color:var(--steel);margin-bottom:34px;letter-spacing:.02em}
+.hero .sub b{color:var(--concrete)}
+.cta-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.btn{
+  font-family:'Archivo',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.1em;
+  padding:16px 30px;font-size:.95rem;cursor:pointer;
+  transition:transform .15s,box-shadow .15s;
+}
+.btn-acid{background:var(--acid);color:var(--ink);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--rust)}
+.btn-acid:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--rust);color:var(--ink)}
+.btn-ghost{background:transparent;color:var(--concrete);border:2px solid var(--steel)}
+.btn-ghost:hover{border-color:var(--acid);color:var(--acid)}
+.hero-stats{
+  display:flex;flex-wrap:wrap;gap:0;margin-top:52px;
+  border:1px solid var(--line);width:max-content;max-width:100%;
+  background:rgba(0,0,0,.3);
+}
+.hero-stats div{padding:16px 26px;border-right:1px solid var(--line)}
+.hero-stats div:last-child{border-right:0}
+.hero-stats .n{font-family:'Anton',sans-serif;font-size:1.7rem;color:var(--paper);line-height:1}
+.hero-stats .l{font-size:.7rem;text-transform:uppercase;letter-spacing:.16em;color:var(--steel);margin-top:6px}
+
+.marquee{
+  background:var(--acid);color:var(--ink);
+  border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  overflow:hidden;white-space:nowrap;
+  font-family:'Archivo',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.16em;font-size:.95rem;
+}
+.marquee .track{display:inline-flex;gap:40px;padding:13px 20px;animation:slide 26s linear infinite}
+.marquee span{display:inline-flex;gap:40px}
+.marquee .dot{color:var(--rust)}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+section{padding:96px 0;position:relative}
+.sec-head{margin-bottom:52px;max-width:720px}
+.sec-tag{
+  font-family:'Archivo',sans-serif;font-weight:700;text-transform:uppercase;
+  letter-spacing:.2em;font-size:.72rem;color:var(--rust);
+  display:flex;align-items:center;gap:12px;margin-bottom:16px;
+}
+.sec-tag::before{content:"";width:34px;height:2px;background:var(--rust)}
+.sec-head h2{font-size:clamp(2.1rem,6vw,3.8rem);color:var(--paper)}
+.sec-head p{margin-top:18px;color:var(--concrete-2);font-size:1.05rem}
+
+#uslugi{background:var(--ink-2)}
+#uslugi::before{content:"";position:absolute;inset:0;background-image:var(--grit);opacity:.25;mix-blend-mode:overlay;pointer-events:none}
+.menu{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line);position:relative;z-index:2}
+.svc{
+  display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:baseline;
+  padding:26px 30px;border-bottom:1px solid var(--line);
+  transition:background .2s;
+}
+.svc:last-child{border-bottom:0}
+.svc:hover{background:rgba(214,248,76,.05)}
+.svc .idx{font-family:'Anton',sans-serif;color:var(--steel);font-size:1.1rem;min-width:34px}
+.svc .body h3{font-size:1.4rem;color:var(--paper);margin-bottom:4px}
+.svc .body p{font-size:.92rem;color:var(--concrete-2);max-width:52ch}
+.svc .price{font-family:'Anton',sans-serif;font-size:1.5rem;color:var(--acid);white-space:nowrap;text-align:right}
+.svc .price small{display:block;font-family:'Chivo';font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);font-weight:400}
+.price-note{margin-top:20px;font-size:.82rem;color:var(--steel);letter-spacing:.02em}
+.price-note b{color:var(--concrete-2)}
+
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+.about-copy p{margin-bottom:20px;color:var(--concrete-2);font-size:1.06rem}
+.about-copy p strong{color:var(--paper)}
+.about-copy .big{
+  font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(1.5rem,3.4vw,2.2rem);
+  color:var(--paper);line-height:1.05;margin-bottom:24px;
+}
+.about-copy .big em{color:var(--acid);font-style:normal}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.tags span{
+  font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;
+  border:1px solid var(--line);padding:7px 12px;color:var(--concrete-2);
+}
+.crew{
+  border:1px solid var(--line);background:var(--ink-2);
+  padding:30px;position:relative;
+}
+.crew::after{content:"";position:absolute;top:-1px;left:-1px;width:56px;height:56px;border-top:3px solid var(--acid);border-left:3px solid var(--acid)}
+.crew h3{font-size:1.5rem;color:var(--paper);margin-bottom:8px}
+.crew .lede{font-size:.9rem;color:var(--rust);text-transform:uppercase;letter-spacing:.14em;font-family:'Archivo';font-weight:700;margin-bottom:22px}
+.crew ul{list-style:none;display:grid;gap:16px}
+.crew li{display:flex;gap:14px;font-size:.95rem;color:var(--concrete-2)}
+.crew li b{color:var(--acid);font-family:'Anton';font-weight:400;font-size:1.1rem;line-height:1.2;flex:none}
+
+#opinie{background:var(--ink-2)}
+.rev-top{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-bottom:44px}
+.rev-score{
+  font-family:'Anton';font-size:3.4rem;color:var(--acid);line-height:1;
+  border:1px solid var(--line);padding:14px 22px;background:rgba(0,0,0,.3);
+}
+.rev-score small{display:block;font-family:'Chivo';font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);font-weight:400;margin-top:6px}
+.rev-top .meta .stars{color:var(--acid);letter-spacing:4px;font-size:1.1rem}
+.rev-top .meta p{color:var(--concrete-2);font-size:.95rem;margin-top:4px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rev{border:1px solid var(--line);padding:26px;background:var(--ink);position:relative}
+.rev .q{font-family:'Anton';font-size:2.4rem;color:var(--rust);line-height:.6;height:22px}
+.rev p{color:var(--concrete);font-size:.98rem;margin:14px 0 18px}
+.rev .who{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--steel)}
+.rev .who b{color:var(--acid);font-weight:700}
+
+#kontakt{position:relative}
+#kontakt::before{content:"";position:absolute;inset:0;background-image:var(--grit);opacity:.22;mix-blend-mode:overlay;pointer-events:none}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;position:relative;z-index:2}
+.info-block{border:1px solid var(--line);padding:34px;background:var(--ink-2)}
+.info-block h3{font-size:1.6rem;color:var(--paper);margin-bottom:22px}
+.info-row{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.info-row:last-child{border-bottom:0}
+.info-row .ic{
+  width:40px;height:40px;flex:none;display:grid;place-items:center;
+  background:var(--acid);color:var(--ink);font-size:1.1rem;
+  border:2px solid var(--ink);
+}
+.info-row .t{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--steel)}
+.info-row .v{color:var(--concrete);font-size:1.02rem}
+.info-row .v a:hover{color:var(--acid)}
+.hours{border:1px solid var(--line);background:var(--ink-2);overflow:hidden}
+.hours .hh{background:var(--rust);color:#fff;font-family:'Archivo';font-weight:900;text-transform:uppercase;letter-spacing:.14em;padding:16px 24px;font-size:.9rem}
+.hours ul{list-style:none;padding:12px 24px 20px}
+.hours li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:.98rem}
+.hours li:last-child{border-bottom:0}
+.hours li span:first-child{color:var(--concrete-2)}
+.hours li b{color:var(--paper);font-weight:700}
+.hours li.closed b{color:var(--steel)}
+.hours li.today{background:rgba(214,248,76,.06);margin:0 -24px;padding:12px 24px}
+.hours li.today b{color:var(--acid)}
+.map{
+  margin-top:22px;border:1px solid var(--line);
+  aspect-ratio:16/7;display:grid;place-items:center;text-align:center;
+  background:
+    linear-gradient(rgba(14,15,16,.6),rgba(14,15,16,.6)),
+    repeating-linear-gradient(45deg,var(--steel) 0 2px,transparent 2px 20px),
+    var(--ink-2);
+  color:var(--concrete-2);
+}
+.map div{padding:20px}
+.map .stencil{font-size:.9rem;color:var(--acid);margin-bottom:6px}
+.map small{font-size:.78rem;color:var(--steel)}
+
+footer{background:var(--ink);border-top:2px solid var(--acid);padding:56px 0 34px}
+.foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;align-items:flex-start}
+.foot-brand{font-family:'Anton';font-size:1.9rem;text-transform:uppercase;color:var(--paper)}
+.foot-brand span{color:var(--acid)}
+.foot-brand p{font-family:'Chivo';font-size:.88rem;color:var(--concrete-2);margin-top:10px;max-width:38ch;text-transform:none;letter-spacing:0}
+.foot-cta{font-family:'Archivo';font-weight:900;text-transform:uppercase;letter-spacing:.08em;background:var(--acid);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--rust);padding:15px 26px;transition:transform .15s,box-shadow .15s}
+.foot-cta:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--rust);color:var(--ink)}
+.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:.8rem;color:var(--steel)}
+.foot-bottom .credit{letter-spacing:.14em;text-transform:uppercase}
+.foot-bottom .credit b{color:var(--concrete-2)}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  nav{
+    position:fixed;top:0;right:0;height:100svh;width:min(80%,320px);
+    flex-direction:column;justify-content:center;align-items:flex-start;gap:26px;
+    background:var(--ink-2);border-left:2px solid var(--acid);
+    padding:40px;transform:translateX(100%);transition:transform .3s;z-index:60;
+  }
+  nav.open{transform:none}
+  nav a{font-size:1.1rem}
+  .burger{display:flex;z-index:61}
+  nav.open ~ .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .about-grid{grid-template-columns:1fr;gap:36px}
+  .contact-grid{grid-template-columns:1fr}
+  .reviews{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  section{padding:70px 0}
+  .svc{grid-template-columns:1fr auto;gap:8px 16px}
+  .svc .idx{grid-column:1;grid-row:1;min-width:0}
+  .svc .body{grid-column:1;grid-row:2}
+  .svc .price{grid-column:2;grid-row:1/3;align-self:center}
+  .hero-stats{width:100%}
+  .hero-stats div{flex:1 1 33%;padding:14px 16px}
+  .foot-grid{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap bar">
+    <a href="#top" class="brand"><span class="mark">F</span>Fabryczna</a>
+    <nav id="nav">
+      <a href="#uslugi">Cennik</a>
+      <a href="#salon">Salon</a>
+      <a href="#opinie">Opinie</a>
+      <a href="#kontakt">Kontakt</a>
+      <a class="nav-cta" href="https://booksy.com/pl-pl/36148_fabryczna-barber-shop_barber-shop_23280_lodz" target="_blank" rel="noopener">Zarezerwuj</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <span class="kicker"><b></b>Legionów 32 · Łódź</span>
+    <h1>Ostre cięcie<span class="line2">z fabryki</span></h1>
+    <p class="lead">Powstaliśmy z zamiłowania do włosów, brody i offowego stylu życia. Bez sztywnej etykiety, bez udawanego luksusu — surowy warsztat, w którym liczy się robota.</p>
+    <p class="sub"><b>Barber shop</b> na industrialnej mapie Łodzi — cegła, beton, brzytwa.</p>
+    <div class="cta-row">
+      <a class="btn btn-acid" href="https://booksy.com/pl-pl/36148_fabryczna-barber-shop_barber-shop_23280_lodz" target="_blank" rel="noopener">Zarezerwuj wizytę</a>
+      <a class="btn btn-ghost" href="#uslugi">Zobacz cennik</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="n">4.9</div><div class="l">Ocena Booksy</div></div>
+      <div><div class="n">1200+</div><div class="l">Opinii</div></div>
+      <div><div class="n">13 lat</div><div class="l">Stażu w ekipie</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="track">
+    <span>Strzyżenie<i class="dot">◆</i>Broda<i class="dot">◆</i>Gorący ręcznik<i class="dot">◆</i>Brzytwa<i class="dot">◆</i>Off style<i class="dot">◆</i>Fabryczna Łódź<i class="dot">◆</i></span>
+    <span>Strzyżenie<i class="dot">◆</i>Broda<i class="dot">◆</i>Gorący ręcznik<i class="dot">◆</i>Brzytwa<i class="dot">◆</i>Off style<i class="dot">◆</i>Fabryczna Łódź<i class="dot">◆</i></span>
+  </div>
+</div>
+
+<section id="uslugi">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">Cennik</div>
+      <h2>Robota na ostro</h2>
+      <p>Konkretne usługi, konkretna cena. Bez ściemy i ukrytych dopłat — od klasycznego cięcia po pełne combo z gorącym ręcznikiem.</p>
+    </div>
+    <div class="menu reveal">
+      <div class="svc">
+        <div class="idx">01</div>
+        <div class="body">
+          <h3>Strzyżenie włosów</h3>
+          <p>Klasyka albo faktura — cięcie maszynką i nożyczkami, dopasowane do głowy, nie do szablonu. Konsultacja i stylizacja w cenie.</p>
+        </div>
+        <div class="price">80–90 zł<small>orientacyjnie</small></div>
+      </div>
+      <div class="svc">
+        <div class="idx">02</div>
+        <div class="body">
+          <h3>Strzyżenie + broda</h3>
+          <p>Pełny reset: włosy plus modelowanie i kontur brody. Trymer, brzytwa, olejek — wychodzisz ogarnięty od góry do żuchwy.</p>
+        </div>
+        <div class="price">120–140 zł<small>orientacyjnie</small></div>
+      </div>
+      <div class="svc">
+        <div class="idx">03</div>
+        <div class="body">
+          <h3>Combo z gorącym ręcznikiem</h3>
+          <p>Rytuał w komplecie — strzyżenie, broda i golenie na gorącym ręczniku. Więcej czasu, więcej detalu, pełny relaks na fotelu.</p>
+        </div>
+        <div class="price">160–200 zł<small>orientacyjnie</small></div>
+      </div>
+    </div>
+    <p class="price-note">◆ Ceny <b>orientacyjne</b> — ostateczna wycena zależy od długości, gęstości włosa i zakresu usługi. Aktualny cennik i wolne terminy znajdziesz w Booksy.</p>
+  </div>
+</section>
+
+<section id="salon">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">O salonie</div>
+      <h2>Off, nie salon</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p class="big">Fabryczna Łódź dała nam <em>charakter</em> — cegła, beton i metal to nie dekoracja, to nasze DNA.</p>
+        <p>Fabryczna powstała z prostego powodu: <strong>zamiłowania do włosów, brody i offowego stylu życia</strong>. Nie budujemy tu premium-salonu z marmurem i szeptaną obsługą. Budujemy miejsce, do którego wpadasz jak do znajomego warsztatu — luźno, po męsku, z dobrą muzyką i konkretną robotą.</p>
+        <p>Nazwa gra z industrialną duszą miasta. W dawnej stolicy włókna wszystko kręciło się wokół fabryk — u nas też liczy się rzemiosło, tempo i efekt, który widać w lustrze.</p>
+        <div class="tags">
+          <span>Strzyżenie</span><span>Broda</span><span>Brzytwa</span><span>Gorący ręcznik</span><span>Off style</span><span>Booksy online</span>
+        </div>
+      </div>
+      <div class="crew reveal">
+        <div class="lede">Różne szkoły — jeden poziom</div>
+        <h3>Ekipa z charakterem</h3>
+        <ul>
+          <li><b>13</b><span>Barber z Kijowa z ponad 13-letnim stażem — jedna z twarzy naszej ekipy.</span></li>
+          <li><b>×</b><span>Mistrzowie z różnych stron i różnych szkół cięcia, których łączy jeden standard roboty.</span></li>
+          <li><b>◆</b><span>Klasyka i nowoczesne fade'y — dobierzemy technikę do Ciebie, nie odwrotnie.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="opinie">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">Opinie</div>
+      <h2>Głos z fotela</h2>
+    </div>
+    <div class="rev-top reveal">
+      <div class="rev-score">4.9<small>na Booksy</small></div>
+      <div class="meta">
+        <div class="stars">★★★★★</div>
+        <p>Ponad <b style="color:var(--concrete)">1200 opinii</b> od klientów Fabryczna Barber Shop.</p>
+      </div>
+    </div>
+    <div class="reviews">
+      <div class="rev reveal">
+        <div class="q">“</div>
+        <p>Wchodzisz i od razu czujesz ten luz — żadnego spinania się. A cięcie? Dokładne co do milimetra. Wracam regularnie.</p>
+        <div class="who"><b>Klient</b> · strzyżenie</div>
+      </div>
+      <div class="rev reveal">
+        <div class="q">“</div>
+        <p>Broda po brzytwie i gorącym ręczniku to inny świat. Chłopaki wiedzą, co robią, i nie spieszą się z robotą.</p>
+        <div class="who"><b>Klient</b> · strzyżenie + broda</div>
+      </div>
+      <div class="rev reveal">
+        <div class="q">“</div>
+        <p>Klimat surowy, industrialny, dokładnie w moim guście. Bez plastikowego luksusu — konkret i dobra energia.</p>
+        <div class="who"><b>Klient</b> · combo</div>
+      </div>
+      <div class="rev reveal">
+        <div class="q">“</div>
+        <p>Trafiłem do barbera, który cały wieczór doradzał jak koledze. Efekt lepszy, niż sam bym wymyślił.</p>
+        <div class="who"><b>Klient</b> · konsultacja</div>
+      </div>
+      <div class="rev reveal">
+        <div class="q">“</div>
+        <p>Rezerwacja przez Booksy w minutę, na miejscu bez czekania. Profesjonalnie od wejścia do wyjścia.</p>
+        <div class="who"><b>Klient</b> · rezerwacja online</div>
+      </div>
+      <div class="rev reveal">
+        <div class="q">“</div>
+        <p>Różne szkoły cięcia w jednym miejscu, ale poziom równy. Nieważne, na którego barbera trafisz — wychodzisz zadowolony.</p>
+        <div class="who"><b>Klient</b> · strzyżenie</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">Kontakt</div>
+      <h2>Wpadnij na Legionów</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="info-block">
+          <h3>Namierz nas</h3>
+          <div class="info-row">
+            <div class="ic">◈</div>
+            <div><div class="t">Adres</div><div class="v">Legionów 32, 90-508 Łódź</div></div>
+          </div>
+          <div class="info-row">
+            <div class="ic">✆</div>
+            <div><div class="t">Telefon</div><div class="v"><a href="tel:+48884085680">884 085 680</a></div></div>
+          </div>
+          <div class="info-row">
+            <div class="ic">◆</div>
+            <div><div class="t">Rezerwacja</div><div class="v"><a href="https://booksy.com/pl-pl/36148_fabryczna-barber-shop_barber-shop_23280_lodz" target="_blank" rel="noopener">Fabryczna Barber Shop w Booksy</a></div></div>
+          </div>
+        </div>
+        <div class="map">
+          <div>
+            <div class="stencil">Mapa dojazdu</div>
+            <small>Miejsce na osadzenie Google Maps · Legionów 32, Łódź</small>
+          </div>
+        </div>
+      </div>
+      <div class="hours reveal">
+        <div class="hh">Godziny otwarcia</div>
+        <ul>
+          <li><span>Poniedziałek</span><b>9:00 – 20:00</b></li>
+          <li><span>Wtorek</span><b>9:00 – 20:00</b></li>
+          <li><span>Środa</span><b>9:00 – 20:00</b></li>
+          <li><span>Czwartek</span><b>9:00 – 20:00</b></li>
+          <li><span>Piątek</span><b>9:00 – 20:00</b></li>
+          <li><span>Sobota</span><b>9:00 – 18:00</b></li>
+          <li class="closed"><span>Niedziela</span><b>Zamknięte</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        Fabryczna<span>.</span>
+        <p>Offowy, industrialny barber shop w sercu fabrycznej Łodzi. Włosy, broda, brzytwa — konkretna robota.</p>
+      </div>
+      <a class="foot-cta" href="https://booksy.com/pl-pl/36148_fabryczna-barber-shop_barber-shop_23280_lodz" target="_blank" rel="noopener">Zarezerwuj wizytę</a>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Fabryczna Barber Shop · Legionów 32, Łódź · 884 085 680</span>
+      <span class="credit">Projekt: <b>Stronnica</b> — szkic propozycji</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const hdr = document.getElementById('hdr');
+const onScroll = () => hdr.classList.toggle('scrolled', window.scrollY > 30);
+onScroll();
+window.addEventListener('scroll', onScroll, {passive:true});
+const burger = document.getElementById('burger');
+const nav = document.getElementById('nav');
+burger.addEventListener('click', () => nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:.12});
+document.querySelectorAll('.reveal:not(.in)').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
